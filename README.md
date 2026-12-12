@@ -31,12 +31,7 @@ X's terms restrict automated reading. No account is involved, so there is none t
 
 ## Install
 
-It is not in the community plugin list yet.
-
-**With BRAT**
-
-1. Install [BRAT](https://github.com/TfTHacker/obsidian42-brat) from Community plugins.
-2. Run "BRAT: Add a beta plugin" and paste `Floopi10/x-post-alerts`.
+Open the [plugin page](https://community.obsidian.md/plugins/x-post-alerts) and press **Add to Obsidian**.
 
 **By hand**
 
