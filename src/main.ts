@@ -6,6 +6,7 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const sleep = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
 
 type Item = Post & { read?: boolean };
+interface Mirror { tweet?: { text?: string; author?: { name?: string }; media?: { videos?: unknown[]; photos?: { url?: string }[] }; quote?: { text?: string; author?: { screen_name?: string } } } }
 interface Data { authors: string[]; minutes: number; folder: string; save: boolean; images: boolean; popup: boolean; reposts: boolean; words: string; tracks: Record<string, Track>; feed: Item[] }
 const DEFAULTS: Data = { authors: [], minutes: 5, folder: "X Alerts", save: true, images: true, popup: true, reposts: false, words: "", tracks: {}, feed: [] };
 
@@ -18,7 +19,7 @@ export default class XPostAlerts extends Plugin {
   private badge!: HTMLElement;
 
   async onload() {
-    this.data = { ...structuredClone(DEFAULTS), ...(await this.loadData()) };
+    this.data = { ...structuredClone(DEFAULTS), ...((await this.loadData()) as Partial<Data> | null) };
     this.registerView(VIEW, (l) => new FeedView(l, this));
     this.addRibbonIcon("bell-ring", "X Post Alerts", () => void this.open());
     this.addCommand({ id: "open", name: "Open the feed", callback: () => void this.open() });
@@ -112,12 +113,12 @@ export default class XPostAlerts extends Plugin {
   // The page cuts long posts. fxtwitter.com, a free public mirror, has the full text and media.
   private async complete(p: Post): Promise<Post> {
     try {
-      const r = await requestUrl({ url: `https://api.fxtwitter.com/i/status/${p.id}`, throw: false }), t = r.status === 200 ? r.json?.tweet : null;
+      const r = await requestUrl({ url: `https://api.fxtwitter.com/i/status/${p.id}`, throw: false }), t = r.status === 200 ? (r.json as Mirror).tweet : undefined;
       if (!t) return p;
       const out: Post = { ...p, name: t.author?.name || p.name, text: t.text || p.text, video: !!t.media?.videos?.length };
-      const photos = (t.media?.photos ?? []).map((x: { url?: string }) => x.url).filter((u: unknown): u is string => typeof u === "string" && /^https:\/\/pbs\.twimg\.com\//.test(u));
+      const photos = (t.media?.photos ?? []).map((x) => x.url ?? "").filter((u) => /^https:\/\/pbs\.twimg\.com\//.test(u));
       if (photos.length) out.photos = photos;
-      if (t.quote?.text) out.quote = { handle: String(t.quote.author?.screen_name ?? ""), text: String(t.quote.text) };
+      if (t.quote?.text) out.quote = { handle: t.quote.author?.screen_name ?? "", text: t.quote.text };
       return out;
     } catch { return p; }
   }

@@ -23,7 +23,7 @@ In settings you can change how often it checks (every 5 minutes by default, 1 at
 - Replies and private accounts are not covered.
 - Desktop only, Obsidian 1.8 or newer.
 
-## How it works, and the risk
+## Network use, and the risk
 
 The plugin loads the public profile page, the same one anyone sees without an account, and reads the posts in it. For each new post it asks [fxtwitter.com](https://github.com/FxEmbed/FxEmbed), a free public mirror, for the full text and media. Only the post id is sent. Images in notes load from X. There is no server of mine and no tracking.
 
