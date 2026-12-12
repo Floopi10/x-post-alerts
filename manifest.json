@@ -1,0 +1,10 @@
+{
+  "id": "x-post-alerts",
+  "name": "X Post Alerts",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.0",
+  "description": "Get an alert and a saved note each time someone you follow closely posts on X. No login, no API key.",
+  "author": "fluixoo",
+  "authorUrl": "https://x.com/fluixoo",
+  "isDesktopOnly": true
+}

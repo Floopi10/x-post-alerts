@@ -1,0 +1,15 @@
+.xa-root{padding:14px!important}
+.xa-add{display:flex;gap:8px}.xa-add input{flex:1;min-width:0}
+.xa-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.xa-chip{display:flex;align-items:center;gap:2px;padding:2px 4px 2px 10px;border-radius:14px;background:var(--background-modifier-hover);font-size:var(--font-ui-small)}
+.xa-chip.is-bad{color:var(--color-orange)}
+.xa-chip button{all:unset;cursor:pointer;padding:2px 7px;color:var(--text-muted)}.xa-chip button:hover,.xa-chip button:focus-visible{color:var(--text-normal)}
+.xa-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--background-modifier-border)}
+.xa-status{flex:1;min-width:110px;color:var(--text-muted);font-size:var(--font-ui-smaller)}
+.xa-post{padding:14px 0;border-bottom:1px solid var(--background-modifier-border)}
+.xa-top{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.xa-name{font-weight:700;flex:1;min-width:0;overflow-wrap:anywhere}
+.xa-post.is-new .xa-name::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--color-accent);margin-right:8px;vertical-align:1px}
+.xa-time,.xa-empty{color:var(--text-muted);font-size:var(--font-ui-smaller)}
+.xa-text{overflow-wrap:anywhere;line-height:1.45}
+.xa-act{display:flex;gap:14px;margin-top:8px;font-size:var(--font-ui-small)}
